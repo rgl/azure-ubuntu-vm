@@ -11,7 +11,7 @@
     </coordinates>
     <panel_attributes>&lt;&lt;azurerm_linux_virtual_machine&gt;&gt;
 name=app
-image=ubuntu 22.04
+image=ubuntu 24.04
 </panel_attributes>
     <additional_attributes/>
   </element>

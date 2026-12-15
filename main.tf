@@ -1,23 +1,24 @@
 # see https://github.com/hashicorp/terraform
 terraform {
-  required_version = "1.12.2"
+  required_version = "1.17.3"
   required_providers {
     # see https://registry.terraform.io/providers/hashicorp/random
+    # see https://github.com/hashicorp/terraform-provider-random
     random = {
       source  = "hashicorp/random"
-      version = "3.7.2"
+      version = "3.9.1"
     }
     # see https://registry.terraform.io/providers/hashicorp/cloudinit
     # see https://github.com/hashicorp/terraform-provider-cloudinit
     cloudinit = {
       source  = "hashicorp/cloudinit"
-      version = "2.3.7"
+      version = "2.4.1"
     }
     # see https://github.com/terraform-providers/terraform-provider-azurerm
     # see https://registry.terraform.io/providers/hashicorp/azurerm
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "4.37.0"
+      version = "5.16.0"
     }
   }
 }
@@ -234,14 +235,13 @@ resource "azurerm_linux_virtual_machine" "app" {
     storage_account_type = "StandardSSD_LRS" # Locally Redundant Storage.
   }
 
-  # use ubuntu 22.04 (jammy jellyfish).
-  # NB skus with the -gen2 suffix are hyper-v generation 2 virtual machines.
-  # see https://docs.microsoft.com/en-us/azure/virtual-machines/linux/cli-ps-findimage
-  # see az vm image list -p canonical -o table --all >images.txt
+  # use ubuntu 24.04 (noble numbat).
+  # see https://learn.microsoft.com/en-us/azure/virtual-machines/linux/cli-ps-findimage
+  # see az vm image list --architecture x64 --publisher canonical --output table --all >images.txt
   source_image_reference {
     publisher = "Canonical"
-    offer     = "0001-com-ubuntu-server-jammy"
-    sku       = "22_04-lts-gen2"
+    offer     = "ubuntu-24_04-lts"
+    sku       = "server"
     version   = "latest"
   }
 
